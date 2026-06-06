@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S&P × Ganmi — Partnership Proposal 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #F15422;
+  --blue: #2c7ef4;
+  --dark-blue: #403dc6;
+  --navy: #080f20;
+  --navy-mid: #0d1b35;
+  --navy-light: #1a2d50;
+  --white: #ffffff;
+  --off-white: #f0f2f7;
+  --muted: rgba(255,255,255,0.45);
+  --border: rgba(255,255,255,0.08);
+  --glass: rgba(255,255,255,0.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.6;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,15,32,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+.nav-logo span { color: var(--orange); }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-pill {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--orange);
+  border: 1px solid rgba(241,84,34,0.35);
+  border-radius: 20px;
+  padding: 4px 14px;
+  letter-spacing: 0.05em;
+}
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), var(--blue));
+  z-index: 1000;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(44,126,244,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(241,84,34,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 70%, rgba(64,61,198,0.1) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 860px; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 18px;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 10vw, 110px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero-title .line-orange { color: var(--orange); }
+.hero-title .line-blue {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+  color: transparent;
+}
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 1.5rem auto 2.5rem;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.btn-primary {
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #d94418; transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 14px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+.hero-meta {
+  margin-top: 4rem;
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.hero-meta-item { text-align: center; }
+.hero-meta-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.hero-meta-num.orange { color: var(--orange); }
+.hero-meta-num.blue { color: var(--blue); }
+.hero-meta-num.purple { color: #8b7fff; }
+.hero-meta-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeUp 1s 0.8s ease both;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--muted));
+  animation: scrollAnim 2s infinite;
+}
+@keyframes scrollAnim {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-text { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+/* ─── SECTIONS ─── */
+section {
+  padding: 7rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-tag {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-tag::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--orange);
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.25rem;
+}
+.section-body {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+/* ─── DIVIDER ─── */
+.full-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* ─── COMPARISON ─── */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.compare-col {
+  padding: 2rem;
+  background: var(--glass);
+}
+.compare-col.bad { background: rgba(241,84,34,0.05); }
+.compare-col.good { background: rgba(44,126,244,0.05); }
+.compare-head {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-col.bad .compare-head { color: var(--orange); }
+.compare-col.good .compare-head { color: var(--blue); }
+.compare-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+}
+.compare-item:last-child { border-bottom: none; }
+.ci-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.bad .ci-icon { background: rgba(241,84,34,0.15); color: var(--orange); }
+.good .ci-icon { background: rgba(44,126,244,0.15); color: var(--blue); }
+
+/* ─── VALUE CARDS ─── */
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+}
+.value-card {
+  padding: 2rem;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: default;
+}
+.value-card:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-2px);
+}
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.value-card:hover::before { opacity: 1; }
+.vc-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+.vc-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+.vc-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.vc-icon {
+  position: absolute;
+  bottom: 1.5rem; right: 1.5rem;
+  font-size: 28px;
+  opacity: 0.07;
+}
+
+/* ─── ROI ─── */
+.roi-section {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 7rem 2rem;
+}
+.roi-inner { max-width: 1100px; margin: 0 auto; }
+.roi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 3rem;
+}
+.roi-card {
+  padding: 2.5rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.roi-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--accent-line);
+}
+.roi-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+.roi-label {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 280px;
+}
+.roi-vs {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  gap: 2rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+}
+.roi-vs-item { text-align: center; }
+.roi-vs-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 0.03em;
+}
+.roi-vs-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.roi-vs-divider {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--muted);
+}
+
+/* ─── INVOICE FLOW ─── */
+.flow-container {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+.flow-step {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  position: relative;
+  background: var(--glass);
+  transition: background 0.3s;
+}
+.flow-step:hover { background: rgba(255,255,255,0.05); }
+.flow-step:not(:last-child) {
+  border-right: 1px solid var(--border);
+}
+.flow-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  color: rgba(255,255,255,0.06);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.flow-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+.flow-desc { font-size: 13px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+.flow-arrow {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px; height: 28px;
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  z-index: 2;
+  color: var(--blue);
+}
+.transparency-box {
+  margin-top: 1.5rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid rgba(44,126,244,0.2);
+  border-radius: 10px;
+  background: rgba(44,126,244,0.04);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.tb-icon {
+  width: 36px; height: 36px;
+  background: rgba(44,126,244,0.12);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.tb-title { font-size: 14px; font-weight: 600; color: var(--blue); margin-bottom: 4px; }
+.tb-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ─── EQUITY ─── */
+.equity-bar {
+  height: 64px;
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 3rem;
+  position: relative;
+}
+.eq-seg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: flex 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.eq-seg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.08), transparent);
+}
+.eq-pct { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: white; letter-spacing: 0.04em; }
+.eq-name { font-size: 10px; color: rgba(255,255,255,0.65); letter-spacing: 0.08em; text-transform: uppercase; }
+.equity-legend {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.eq-leg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.eq-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.equity-callout {
+  margin-top: 2rem;
+  padding: 2rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(44,126,244,0.06) 0%, rgba(64,61,198,0.06) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.equity-callout::before {
+  content: '49%';
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 140px;
+  color: rgba(255,255,255,0.025);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.ec-title { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+.ec-body { font-size: 16px; font-weight: 300; line-height: 1.7; max-width: 560px; color: rgba(255,255,255,0.85); }
+
+/* ─── TIMELINE ─── */
+.timeline-section {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  border-top: 1px solid var(--border);
+  padding: 7rem 2rem;
+}
+.timeline-inner { max-width: 1100px; margin: 0 auto; }
+.tl-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 3.5rem;
+  position: relative;
+}
+.tl-track::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--orange), var(--blue), var(--dark-blue));
+  opacity: 0.3;
+  z-index: 0;
+}
+.tl-col { display: flex; flex-direction: column; align-items: center; }
+.tl-badge {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+  border: 1px solid;
+}
+.tl-badge.y1 { background: rgba(241,84,34,0.15); border-color: rgba(241,84,34,0.4); color: var(--orange); }
+.tl-badge.y2 { background: rgba(44,126,244,0.15); border-color: rgba(44,126,244,0.4); color: var(--blue); }
+.tl-badge.y3 { background: rgba(64,61,198,0.15); border-color: rgba(64,61,198,0.4); color: #8b7fff; }
+.tl-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.tl-card:hover { background: rgba(255,255,255,0.05); transform: translateY(-3px); }
+.tl-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.tl-col:nth-child(1) .tl-card::before { background: var(--orange); }
+.tl-col:nth-child(2) .tl-card::before { background: var(--blue); }
+.tl-col:nth-child(3) .tl-card::before { background: var(--dark-blue); }
+.tl-year {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.tl-col:nth-child(1) .tl-year { color: var(--orange); }
+.tl-col:nth-child(2) .tl-year { color: var(--blue); }
+.tl-col:nth-child(3) .tl-year { color: #8b7fff; }
+.tl-title { font-size: 15px; font-weight: 600; margin-bottom: 1rem; line-height: 1.3; }
+.tl-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-bullet { width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin-top: 6px; flex-shrink: 0; opacity: 0.5; }
+
+/* ─── CLOSING ─── */
+.closing-section {
+  padding: 7rem 2rem 5rem;
+  background: var(--navy-mid);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.closing-inner { max-width: 1100px; margin: 0 auto; }
+.closing-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin: 3rem 0;
+}
+.cs-card {
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  transition: all 0.3s;
+}
+.cs-card:hover { background: rgba(255,255,255,0.05); }
+.cs-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.cs-card:nth-child(1) .cs-num { color: var(--blue); }
+.cs-card:nth-child(2) .cs-num { color: var(--orange); }
+.cs-card:nth-child(3) .cs-num { color: #8b7fff; }
+.cs-label { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.closing-parties {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.cp-entity { }
+.cp-org { font-size: 11px; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.cp-name { font-size: 16px; font-weight: 500; }
+.cp-email { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.cp-divider { width: 1px; height: 50px; background: var(--border); }
+.closing-footer {
+  margin-top: 3rem;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.15);
+  text-transform: uppercase;
+}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .value-grid { grid-template-columns: 1fr 1fr; }
+  .roi-grid { grid-template-columns: 1fr; }
+  .flow-container { flex-direction: column; }
+  .flow-step:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border); }
+  .tl-track { grid-template-columns: 1fr; }
+  .tl-track::before { display: none; }
+  .closing-stats { grid-template-columns: 1fr; }
+  .hero-meta { gap: 2rem; }
+  .closing-parties { gap: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <div class="nav-logo">S<span>&</span>P <span style="color:rgba(255,255,255,0.2)">×</span> GANMI</div>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#investment">Investment</a></li>
+    <li><a href="#roi">ROI</a></li>
+    <li><a href="#equity">Equity</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+  <span class="nav-pill">CONFIDENTIAL · 2026</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Merger & Equity Investment Partnership Proposal</div>
+    <h1 class="hero-title">
+      <span class="line-orange">A $300K</span><br>
+      <span class="line-blue">INVESTMENT</span><br>
+      THAT PAYS ITSELF BACK
+    </h1>
+    <p class="hero-sub">Exclusive access to a licensed, insured, and bonded general contracting operation — at direct cost, with 49% equity ownership in the company doing the work.</p>
+    <div class="hero-cta">
+      <a href="#problem" class="btn-primary">View the Proposal</a>
+      <a href="#timeline" class="btn-ghost">See the Timeline</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-num orange">3%</div>
+        <div class="hero-meta-label">Hard Cost Markup</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num blue">vs 15–25%</div>
+        <div class="hero-meta-label">Traditional GC Profit</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num purple">49%</div>
+        <div class="hero-meta-label">Ganmi Equity in S&P</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-tag reveal">The Problem This Solves</div>
+  <h2 class="section-title reveal reveal-delay-1">What Ganmi Faces<br>Without This Partnership</h2>
+  <p class="section-body reveal reveal-delay-2">Every construction project without a dedicated GC partner means fragmented contractors, inflated markups, and revenue lost to delayed lease-ups.</p>
+  <div class="compare-grid reveal reveal-delay-3">
+    <div class="compare-col bad">
+      <div class="compare-head">✕ &nbsp; Without S&P</div>
+      <div class="compare-item"><div class="ci-icon">✕</div>Traditional GC profit markup of 15–25% on top of all hard costs</div>
+      <div class="compare-item"><div class="ci-icon">✕</div>One-month jobs stretching to three months — no single point of accountability</div>
+      <div class="compare-item"><div class="ci-icon">✕</div>Multiple contractors to vet, manage, schedule, and pay</div>
+      <div class="compare-item"><div class="ci-icon">✕</div>Delayed build-outs mean delayed leasing and lost rental income</div>
+      <div class="compare-item"><div class="ci-icon">✕</div>No equity stake in the GC executing your projects</div>
+    </div>
+    <div class="compare-col good">
+      <div class="compare-head">✓ &nbsp; With S&P</div>
+      <div class="compare-item"><div class="ci-icon">✓</div>3% markup on hard costs only — covering essential operations, no profit extraction</div>
+      <div class="compare-item"><div class="ci-icon">✓</div>Turnkey execution by a dedicated team — accountability at every stage</div>
+      <div class="compare-item"><div class="ci-icon">✓</div>One point of contact for all Ganmi construction needs</div>
+      <div class="compare-item"><div class="ci-icon">✓</div>Faster completions = spaces leased sooner = revenue starts earlier</div>
+      <div class="compare-item"><div class="ci-icon">✓</div>49% equity in S&P — the company doing your work is the company you own</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- INVESTMENT -->
+<section id="investment">
+  <div class="section-tag reveal">The $300K Investment</div>
+  <h2 class="section-title reveal reveal-delay-1">What Ganmi Is<br>Actually Buying</h2>
+  <p class="section-body reveal reveal-delay-2">This is not a project fee. It's an annual retainer that secures exclusive, always-on availability of a fully staffed, licensed, and insured GC company — handling every Ganmi construction project, without exception.</p>
+  <div class="value-grid reveal reveal-delay-3">
+    <div class="value-card" style="--accent-color: var(--orange);">
+      <div class="vc-num" style="color:var(--orange);">01</div>
+      <div class="vc-title">Licensed & Bonded GC on Retainer</div>
+      <div class="vc-desc">CSLB General-B License No. 1151692. Full GL insurance, workers' comp, and bonding. Every Ganmi project goes through S&P — no exceptions, no competing priorities.</div>
+      <div class="vc-icon">🏗</div>
+    </div>
+    <div class="value-card" style="--accent-color: var(--blue);">
+      <div class="vc-num" style="color:var(--blue);">02</div>
+      <div class="vc-title">Speed to Lease — The Real ROI</div>
+      <div class="vc-desc">Faster build-outs mean spaces are leased weeks or months sooner. The rental revenue recovered from that acceleration alone can exceed the entire $300K investment.</div>
+      <div class="vc-icon">⚡</div>
+    </div>
+    <div class="value-card" style="--accent-color: #8b7fff;">
+      <div class="vc-num" style="color:#8b7fff;">03</div>
+      <div class="vc-title">CEO + Chief Executive Contractor</div>
+      <div class="vc-desc">Samuel Love manages operations and investor relations. Percy Mendoza leads every field execution. Both fully dedicated to Ganmi's project pipeline.</div>
+      <div class="vc-icon">👤</div>
+    </div>
+    <div class="value-card" style="--accent-color: var(--orange);">
+      <div class="vc-num" style="color:var(--orange);">04</div>
+      <div class="vc-title">One Point of Contact for Construction Needs</div>
+      <div class="vc-desc">Ganmi receives invoices only as projects are completed, with the 3% hard cost markup already included — for ease, convenience, and full cost transparency.</div>
+      <div class="vc-icon">📋</div>
+    </div>
+    <div class="value-card" style="--accent-color: var(--blue);">
+      <div class="vc-num" style="color:var(--blue);">05</div>
+      <div class="vc-title">49% Equity in S&P</div>
+      <div class="vc-desc">Every project Ganmi funds grows S&P's value. Ganmi owns 49% of that value. The more work that runs through S&P, the more Ganmi's equity stake is worth.</div>
+      <div class="vc-icon">📈</div>
+    </div>
+    <div class="value-card" style="--accent-color: #8b7fff;">
+      <div class="vc-num" style="color:#8b7fff;">06</div>
+      <div class="vc-title">AI-Powered Execution</div>
+      <div class="vc-desc">Cerqa AI drives faster estimates, first-turn permit submissions, and cost-optimized floor plans. Fewer delays, fewer correction cycles, faster certificates of occupancy.</div>
+      <div class="vc-icon">🤖</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- ROI -->
+<div class="roi-section" id="roi">
+  <div class="roi-inner">
+    <div class="section-tag reveal">ROI Math</div>
+    <h2 class="section-title reveal reveal-delay-1">The $300K Pays<br>for Itself — Many Times Over</h2>
+    <p class="section-body reveal reveal-delay-2">The savings come from two sources: hard cost markup that is a fraction of what a traditional GC charges, and lease revenue that starts flowing weeks or months earlier because projects finish faster.</p>
+    <div class="roi-grid reveal reveal-delay-3">
+      <div class="roi-card" style="--accent-line: linear-gradient(90deg, var(--orange), transparent);">
+        <div class="roi-num" style="color:var(--orange);">15–25%</div>
+        <div class="roi-label">Typical GC profit markup on hard costs at this project scale — on top of all other fees</div>
+      </div>
+      <div class="roi-card" style="--accent-line: linear-gradient(90deg, var(--blue), transparent);">
+        <div class="roi-num" style="color:var(--blue);">3%</div>
+        <div class="roi-label">S&P Year One markup on hard costs — covers essential operations only, no profit extraction</div>
+      </div>
+      <div class="roi-card" style="--accent-line: linear-gradient(90deg, #5cd4a0, transparent);">
+        <div class="roi-num" style="color:#5cd4a0;">Significant</div>
+        <div class="roi-label">Savings on hard cost markup alone across Ganmi's project volume — before lease revenue is counted</div>
+      </div>
+      <div class="roi-card" style="--accent-line: linear-gradient(90deg, #8b7fff, transparent);">
+        <div class="roi-num" style="color:#8b7fff;">Year 1</div>
+        <div class="roi-label">Point at which lease revenue recovered from faster build-outs alone can recover the full $300K investment</div>
+      </div>
+    </div>
+    <div class="roi-vs reveal reveal-delay-4">
+      <div class="roi-vs-item">
+        <div class="roi-vs-big" style="color:rgba(255,255,255,0.25);">$0</div>
+        <div class="roi-vs-label">Direct sub liability for Ganmi</div>
+      </div>
+      <div class="roi-vs-divider">/</div>
+      <div class="roi-vs-item">
+        <div class="roi-vs-big" style="color:var(--blue);">1</div>
+        <div class="roi-vs-label">Point of contact for all construction</div>
+      </div>
+      <div class="roi-vs-divider">/</div>
+      <div class="roi-vs-item">
+        <div class="roi-vs-big" style="color:#8b7fff;">49%</div>
+        <div class="roi-vs-label">Ganmi equity growing with every build</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE FLOW -->
+<section id="invoicing">
+  <div class="section-tag reveal">How the Money Flows</div>
+  <h2 class="section-title reveal reveal-delay-1">The Three-Step<br>Invoicing Chain</h2>
+  <p class="section-body reveal reveal-delay-2">Ganmi never manages a subcontractor invoice. All fund flows run through S&P's controlled accounting infrastructure, reported monthly by an independent third-party accountant.</p>
+  <div class="flow-container reveal reveal-delay-3">
+    <div class="flow-step">
+      <div class="flow-n">01</div>
+      <div class="flow-title">Sub Invoices S&P</div>
+      <div class="flow-desc">Each trade contractor submits their invoice to S&P. S&P reviews and approves before any payment moves.</div>
+      <div class="flow-arrow">→</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-n">02</div>
+      <div class="flow-title">S&P Invoices Ganmi</div>
+      <div class="flow-desc">S&P issues one consolidated invoice to Ganmi: verified hard costs + 3% markup. No other charges without written approval.</div>
+      <div class="flow-arrow">→</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-n">03</div>
+      <div class="flow-title">S&P Pays Subs</div>
+      <div class="flow-desc">After Ganmi funds the invoice, S&P distributes payment to all subs. Ganmi's obligation ends at Step 2.</div>
+    </div>
+  </div>
+  <div class="transparency-box reveal reveal-delay-4">
+    <div class="tb-icon">🛡</div>
+    <div>
+      <div class="tb-title">Financial Transparency Guarantee</div>
+      <div class="tb-text">Full books maintained in QuickBooks Online. An independent third-party accountant delivers monthly reports covering all hard costs, markup reconciliation, salary disbursements, and budget variances. Ganmi retains full audit rights at any time.</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- EQUITY -->
+<section id="equity">
+  <div class="section-tag reveal">Equity Structure</div>
+  <h2 class="section-title reveal reveal-delay-1">Ganmi Holds 49% —<br>Earned Through Project Commitment</h2>
+  <p class="section-body reveal reveal-delay-2">All construction projects under Ganmi's portfolio are executed exclusively through S&P Development Group. Equity vests as that commitment generates real, verified project value.</p>
+  <div class="equity-bar reveal reveal-delay-3">
+    <div class="eq-seg" style="flex:25.5; background:linear-gradient(135deg, #0d1b35, #1a2d50);">
+      <span class="eq-pct">25.5%</span>
+      <span class="eq-name">Samuel Love</span>
+    </div>
+    <div class="eq-seg" style="flex:25.5; background:linear-gradient(135deg, #1a2d50, #243d6a);">
+      <span class="eq-pct">25.5%</span>
+      <span class="eq-name">Percy Mendoza</span>
+    </div>
+    <div class="eq-seg" style="flex:49; background:linear-gradient(135deg, #1a4fd6, #2c7ef4);">
+      <span class="eq-pct">49%</span>
+      <span class="eq-name">Ganmi Corp</span>
+    </div>
+  </div>
+  <div class="equity-legend reveal reveal-delay-3">
+    <div class="eq-leg"><div class="eq-dot" style="background:#1a2d50;"></div>Samuel Love — Co-Founder & CEO</div>
+    <div class="eq-leg"><div class="eq-dot" style="background:#243d6a;"></div>Percy Mendoza — Co-Founder & CEC</div>
+    <div class="eq-leg"><div class="eq-dot" style="background:var(--blue);"></div>Ganmi Corporation — Equity Partner (49% cap)</div>
+  </div>
+  <div class="equity-callout reveal reveal-delay-4">
+    <div class="ec-title">Every Ganmi Project Builds Ganmi Equity</div>
+    <div class="ec-body">Every Ganmi construction project runs through S&P. Every dollar of project volume that grows S&P's value is a dollar that grows an asset Ganmi already owns 49% of. The investment compounds with every build.</div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<div class="timeline-section" id="timeline">
+  <div class="timeline-inner">
+    <div class="section-tag reveal">Partnership Evolution</div>
+    <h2 class="section-title reveal reveal-delay-1">How the Relationship<br>Matures Over Time</h2>
+    <p class="section-body reveal reveal-delay-2">Year One is the investment phase — Ganmi funds S&P's operational foundation. By Year Two and beyond, S&P is a self-sustaining entity funding its own growth, and Ganmi transitions to a pure equity holder.</p>
+    <div class="tl-track">
+      <div class="tl-col reveal reveal-delay-1">
+        <div class="tl-badge y1">Y1</div>
+        <div class="tl-card">
+          <div class="tl-year">Year One — Foundation</div>
+          <div class="tl-title">Ganmi funds S&P's operational launch</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--orange);"></div>$300K annual salary investment from Ganmi to S&P</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--orange);"></div>3% markup on all project hard costs</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--orange);"></div>Exclusive project commitment from Ganmi portfolio</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--orange);"></div>Monthly third-party financial reporting</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--orange);"></div>Equity milestones begin vesting</div>
+        </div>
+      </div>
+      <div class="tl-col reveal reveal-delay-2">
+        <div class="tl-badge y2">Y2</div>
+        <div class="tl-card">
+          <div class="tl-year">Year Two — Transition</div>
+          <div class="tl-title">S&P becomes self-sustaining</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--blue);"></div>S&P funds its own salary from project margins</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--blue);"></div>Markup adjusts to reflect S&P's operating scale</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--blue);"></div>Ganmi salary investment phases out</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--blue);"></div>Oversight transitions to quarterly reporting</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:var(--blue);"></div>Additional equity milestones trigger</div>
+        </div>
+      </div>
+      <div class="tl-col reveal reveal-delay-3">
+        <div class="tl-badge y3">Y3+</div>
+        <div class="tl-card">
+          <div class="tl-year">Year Three & Beyond — Scale</div>
+          <div class="tl-title">Ganmi as equity holder in a growing GC</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:#8b7fff;"></div>S&P fully self-funded — no salary contribution from Ganmi</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:#8b7fff;"></div>Ganmi receives equity distributions proportional to 49% stake</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:#8b7fff;"></div>S&P grows beyond Ganmi projects — Ganmi benefits from all revenue</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:#8b7fff;"></div>Annual review replaces ongoing oversight</div>
+          <div class="tl-item"><div class="tl-bullet" style="color:#8b7fff;"></div>Compounding equity value on every project delivered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing-section">
+  <div class="closing-inner">
+    <div class="section-tag" style="justify-content:center;" class="reveal">Next Steps</div>
+    <h2 class="section-title reveal" style="font-size:clamp(40px,6vw,72px);">Ready to Move Forward</h2>
+    <p class="section-body reveal" style="margin:0 auto 0; text-align:center;">Both parties execute the SAFE Agreement and Merger Proposal. All Ganmi construction projects are committed exclusively to S&P Development Group. The partnership begins.</p>
+    <div class="closing-stats reveal">
+      <div class="cs-card">
+        <div class="cs-num">SAFE</div>
+        <div class="cs-label">Agreement executed. Equity milestones and project commitment formalized in Addendum A.</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-num">3%</div>
+        <div class="cs-label">Hard cost markup in Year One — a fraction of the 15–25% traditional GC profit extraction.</div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-num">49%</div>
+        <div class="cs-label">Ganmi's equity stake in S&P — growing in value with every project completed.</div>
+      </div>
+    </div>
+    <div class="closing-parties reveal">
+      <div class="cp-entity">
+        <div class="cp-org">S&P Development Group</div>
+        <div class="cp-name">Samuel Love & Percy Mendoza</div>
+        <div class="cp-email">sam@spdevelopment.group</div>
+      </div>
+      <div class="cp-divider"></div>
+      <div class="cp-entity">
+        <div class="cp-org">Ganmi Corporation</div>
+        <div class="cp-name">Eric Gan — Principal</div>
+      </div>
+    </div>
+    <div class="closing-footer">spdevelopment.group &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; For Authorized Recipients Only &nbsp;·&nbsp; San Diego, California 2026</div>
+  </div>
+</div>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (scrollTop / docHeight) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.borderBottomColor = 'rgba(255,255,255,0.06)';
+  } else {
+    nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+  }
+});
+</script>
+
+</body>
+</html>
